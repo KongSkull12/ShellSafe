@@ -1,0 +1,10 @@
+{% extends "dashboard_base.html" %}
+{% from "_ui.html" import flashes with context %}
+{% block content %}
+<div class="panel" style="max-width:720px">
+  <h1>Account profile</h1>{{ flashes() }}
+  <dl><dt>Email</dt><dd>{{ current_user.email }}</dd><dt>Role</dt><dd>{{ current_user.role|title }}</dd><dt>Email verification</dt><dd>{{ 'Verified' if metadata.email_verified else 'Not verified' }}</dd><dt>Password status</dt><dd>{{ 'Temporary password' if metadata.temporary_password else 'Permanent password' }}</dd></dl>
+  {% if not metadata.email_verified %}<form method="post" action="{{ url_for('auth.resend_verification') }}" style="margin:14px 0"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-primary" type="submit">Resend verification email</button></form>{% endif %}
+  <a class="btn btn-quiet" href="{{ url_for('auth.change_password') }}">Change password</a>
+</div>
+{% endblock %}
